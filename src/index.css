@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Smooth animated angle property for mechanical-wave glowing border */
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #f6f9fc;
+    color: #0f172a;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Crisp, subtle math-notebook dot/grid background for cover & workspace */
+.math-canvas-bg {
+  background-color: #f7faff;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.07), transparent 34%),
+    radial-gradient(circle at 80% 88%, rgba(13, 148, 136, 0.07), transparent 38%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+/* Active colorful mechanical-wave outline (STRICTLY on the 2px perimeter, NEVER over text) */
+.wave-outline-card {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--wave-angle),
+    #0284c7 0deg,
+    #06b6d4 52deg,
+    #14b8a6 96deg,
+    #e2e8f0 135deg,
+    #7c3aed 195deg,
+    #3b82f6 250deg,
+    #2dd4bf 295deg,
+    #e2e8f0 330deg,
+    #0284c7 360deg
+  );
+  animation: wave-orbit 12s linear infinite;
+  box-shadow:
+    0 12px 28px -18px rgba(2, 132, 199, 0.28),
+    0 4px 14px -8px rgba(124, 58, 237, 0.14);
+}
+
+.wave-outline-card--teal {
+  background: conic-gradient(
+    from var(--wave-angle),
+    #0d9488 0deg,
+    #22d3ee 60deg,
+    #3b82f6 125deg,
+    #e2e8f0 170deg,
+    #8b5cf6 230deg,
+    #06b6d4 295deg,
+    #e2e8f0 335deg,
+    #0d9488 360deg
+  );
+  animation-duration: 14s;
+  box-shadow:
+    0 12px 28px -18px rgba(13, 148, 136, 0.28),
+    0 4px 14px -8px rgba(59, 130, 246, 0.14);
+}
+
+.wave-outline-card--violet {
+  background: conic-gradient(
+    from var(--wave-angle),
+    #6366f1 0deg,
+    #06b6d4 62deg,
+    #10b981 118deg,
+    #e2e8f0 165deg,
+    #8b5cf6 228deg,
+    #0284c7 290deg,
+    #e2e8f0 330deg,
+    #6366f1 360deg
+  );
+  animation-duration: 13s;
+  box-shadow:
+    0 12px 28px -18px rgba(99, 102, 241, 0.28),
+    0 4px 14px -8px rgba(6, 182, 212, 0.14);
+}
+
+.wave-outline-inner {
+  border-radius: calc(1.25rem - 2px);
+  background-color: #ffffff;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes wave-orbit {
+  from {
+    --wave-angle: 0deg;
+  }
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+/* Subtle mechanical SVG line phase drift for Cover illustration */
+@keyframes mech-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes mech-rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mech-wave-line {
+  stroke-dasharray: 12 8;
+  animation: mech-dash 8s linear infinite;
+}
+
+.mech-gear-spin {
+  transform-origin: 0 0;
+  animation: mech-rotate-slow 26s linear infinite;
+}
+
+.mech-gear-spin-reverse {
+  transform-origin: 0 0;
+  animation: mech-rotate-slow 34s linear infinite reverse;
+}
+
+/* Respect user reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .wave-outline-card,
+  .mech-wave-line,
+  .mech-gear-spin,
+  .mech-gear-spin-reverse {
+    animation: none !important;
+  }
+}
+
+/* KaTeX typography harmony & mobile horizontal overflow guard */
+.katex {
+  font-size: 1.06em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.65rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Custom sleek focus ring */
+:focus-visible {
+  outline: 2px solid #0284c7;
+  outline-offset: 2px;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

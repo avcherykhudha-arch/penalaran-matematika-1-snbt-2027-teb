@@ -1,0 +1,6 @@
+{
+  "name": "Penalaran Matematika Gacor Mister Jonas 1",
+  "description": "Aplikasi latihan dan try out SNBT 2027 Penalaran Matematika berbasis PDF lengkap dengan pembahasan terstruktur, narator suara, dan estimasi skor IRT 2PL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
